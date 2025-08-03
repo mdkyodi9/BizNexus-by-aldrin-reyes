@@ -1,0 +1,904 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusinessHub - Comprehensive Business Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/index.js" type="module"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#06B6D4',
+                        success: '#10B981',
+                        accent: '#8B5CF6',
+                        'custom-bg': '#F9FAFB',
+                        'custom-text': '#111827'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    spacing: {
+                        '5': '20px'
+                    },
+                    backdropBlur: {
+                        'xs': '2px'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-custom-bg font-inter text-custom-text">
+    <!-- @COMPONENT: MainLayout -->
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <!-- @COMPONENT: Sidebar -->
+        <div class="w-64 bg-white shadow-lg border-r border-gray-200 flex flex-col">
+            <!-- Logo and Brand -->
+            <div class="p-5 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-custom-text">BusinessHub</span>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+                <!-- @STATE: activeSection:string = 'dashboard' -->
+                <!-- Dashboard -->
+                <a href="#" class="flex items-center space-x-3 p-3 rounded-lg bg-primary/10 text-primary font-medium" data-section="dashboard">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+
+                <!-- CRM -->
+                <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-100 text-gray-600 hover:text-custom-text transition-colors" data-section="crm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span>CRM</span>
+                </a>
+
+                <!-- Analytics -->
+                <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-100 text-gray-600 hover:text-custom-text transition-colors" data-section="analytics">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span>Analytics</span>
+                </a>
+
+                <!-- Content Management -->
+                <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-100 text-gray-600 hover:text-custom-text transition-colors" data-section="content">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                    </svg>
+                    <span>Content</span>
+                </a>
+
+                <!-- Billing -->
+                <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-100 text-gray-600 hover:text-custom-text transition-colors" data-section="billing">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                    </svg>
+                    <span>Billing</span>
+                </a>
+
+                <!-- Real-time Data -->
+                <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-100 text-gray-600 hover:text-custom-text transition-colors" data-section="realtime">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    <span>Real-time Data</span>
+                </a>
+            </nav>
+
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <!-- Professional headshot of a business person in modern office setting -->
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="User avatar" class="w-10 h-10 rounded-full object-cover" data-mock="true">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-custom-text truncate" data-bind="user.name" data-mock="true">John Martinez</p>
+                        <p class="text-xs text-gray-500 truncate" data-bind="user.role" data-mock="true">Admin</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- Main Content Area -->
+        <!-- @COMPONENT: MainContent -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <!-- @COMPONENT: Header -->
+            <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-custom-text" id="section-title">Dashboard Overview</h1>
+                        <p class="text-sm text-gray-500 mt-1" id="section-description">Monitor your business performance and key metrics</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <!-- Notifications -->
+                        <button class="relative p-2 text-gray-400 hover:text-custom-text transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19v-5h5l-5-5v10z"/>
+                            </svg>
+                            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" data-mock="true">3</span>
+                        </button>
+                        
+                        <!-- Search -->
+                        <div class="relative">
+                            <input type="text" placeholder="Search..." class="w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" data-mock="true">
+                            <svg class="absolute left-3 top-2.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: Header -->
+
+            <!-- Dashboard Content -->
+            <!-- @COMPONENT: DashboardContent -->
+            <main class="flex-1 p-6 overflow-y-auto bg-custom-bg" id="main-content">
+                <!-- Dashboard Section -->
+                <div id="dashboard-section" class="dashboard-section">
+                    <!-- Key Metrics Row -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+                        <!-- Total Revenue -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Total Revenue</p>
+                                    <p class="text-3xl font-bold text-custom-text mt-2" data-mock="true">$847,392</p>
+                                    <div class="flex items-center mt-2">
+                                        <span class="text-success text-sm font-medium">+12.5%</span>
+                                        <span class="text-gray-500 text-sm ml-2">vs last month</span>
+                                    </div>
+                                </div>
+                                <div class="bg-success/10 p-3 rounded-lg">
+                                    <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Customers -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Active Customers</p>
+                                    <p class="text-3xl font-bold text-custom-text mt-2" data-mock="true">2,847</p>
+                                    <div class="flex items-center mt-2">
+                                        <span class="text-success text-sm font-medium">+8.2%</span>
+                                        <span class="text-gray-500 text-sm ml-2">vs last month</span>
+                                    </div>
+                                </div>
+                                <div class="bg-primary/10 p-3 rounded-lg">
+                                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Conversion Rate -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Conversion Rate</p>
+                                    <p class="text-3xl font-bold text-custom-text mt-2" data-mock="true">14.8%</p>
+                                    <div class="flex items-center mt-2">
+                                        <span class="text-success text-sm font-medium">+2.1%</span>
+                                        <span class="text-gray-500 text-sm ml-2">vs last month</span>
+                                    </div>
+                                </div>
+                                <div class="bg-secondary/10 p-3 rounded-lg">
+                                    <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Avg Order Value -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Avg Order Value</p>
+                                    <p class="text-3xl font-bold text-custom-text mt-2" data-mock="true">$298</p>
+                                    <div class="flex items-center mt-2">
+                                        <span class="text-red-500 text-sm font-medium">-3.1%</span>
+                                        <span class="text-gray-500 text-sm ml-2">vs last month</span>
+                                    </div>
+                                </div>
+                                <div class="bg-accent/10 p-3 rounded-lg">
+                                    <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts and Recent Activity -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                        <!-- Revenue Chart -->
+                        <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-lg font-semibold text-custom-text">Revenue Overview</h2>
+                                <select class="text-sm border border-gray-300 rounded-lg px-3 py-1 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" data-mock="true">
+                                    <option>Last 7 days</option>
+                                    <option>Last 30 days</option>
+                                    <option>Last 3 months</option>
+                                </select>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <h2 class="text-lg font-semibold text-custom-text mb-6">Recent Activity</h2>
+                            <div class="space-y-4">
+                                <!-- @MAP: activities.map(activity => ( -->
+                                <div class="flex items-start space-x-3" data-mock="true">
+                                    <div class="bg-success/10 p-2 rounded-full">
+                                        <svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-custom-text">New customer registered</p>
+                                        <p class="text-xs text-gray-500">Sarah Johnson - 2 minutes ago</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-3" data-mock="true">
+                                    <div class="bg-primary/10 p-2 rounded-full">
+                                        <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-custom-text">Payment processed</p>
+                                        <p class="text-xs text-gray-500">$1,249.00 - 5 minutes ago</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-3" data-mock="true">
+                                    <div class="bg-secondary/10 p-2 rounded-full">
+                                        <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-custom-text">Email campaign sent</p>
+                                        <p class="text-xs text-gray-500">Newsletter - 15 minutes ago</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-3" data-mock="true">
+                                    <div class="bg-accent/10 p-2 rounded-full">
+                                        <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-custom-text">System maintenance</p>
+                                        <p class="text-xs text-gray-500">Scheduled for tonight</p>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Performing Products -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                        <h2 class="text-lg font-semibold text-custom-text mb-6">Top Performing Products</h2>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b border-gray-200">
+                                        <th class="text-left py-3 px-4 font-medium text-gray-600">Product</th>
+                                        <th class="text-left py-3 px-4 font-medium text-gray-600">Revenue</th>
+                                        <th class="text-left py-3 px-4 font-medium text-gray-600">Units Sold</th>
+                                        <th class="text-left py-3 px-4 font-medium text-gray-600">Growth</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <!-- @MAP: products.map(product => ( -->
+                                    <tr data-mock="true">
+                                        <td class="py-4 px-4">
+                                            <div class="flex items-center space-x-3">
+                                                <!-- Modern smartphone product shot on white background -->
+                                                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60" alt="Product" class="w-10 h-10 rounded-lg object-cover">
+                                                <div>
+                                                    <p class="font-medium text-custom-text">Premium Smartphone</p>
+                                                    <p class="text-sm text-gray-500">Electronics</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-4 font-medium text-custom-text">$124,580</td>
+                                        <td class="py-4 px-4 text-gray-600">847</td>
+                                        <td class="py-4 px-4">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-success">
+                                                +18.2%
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr data-mock="true">
+                                        <td class="py-4 px-4">
+                                            <div class="flex items-center space-x-3">
+                                                <!-- Modern wireless headphones on clean background -->
+                                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60" alt="Product" class="w-10 h-10 rounded-lg object-cover">
+                                                <div>
+                                                    <p class="font-medium text-custom-text">Wireless Headphones</p>
+                                                    <p class="text-sm text-gray-500">Audio</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-4 font-medium text-custom-text">$89,320</td>
+                                        <td class="py-4 px-4 text-gray-600">1,245</td>
+                                        <td class="py-4 px-4">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-success">
+                                                +12.7%
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr data-mock="true">
+                                        <td class="py-4 px-4">
+                                            <div class="flex items-center space-x-3">
+                                                <!-- Sleek laptop computer on modern desk -->
+                                                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60" alt="Product" class="w-10 h-10 rounded-lg object-cover">
+                                                <div>
+                                                    <p class="font-medium text-custom-text">Laptop Pro</p>
+                                                    <p class="text-sm text-gray-500">Computers</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-4 font-medium text-custom-text">$67,890</td>
+                                        <td class="py-4 px-4 text-gray-600">423</td>
+                                        <td class="py-4 px-4">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-50 text-red-600">
+                                                -2.3%
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <!-- @END_MAP )) -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CRM Section (Hidden by default) -->
+                <div id="crm-section" class="dashboard-section hidden">
+                    <!-- CRM Header -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism mb-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-xl font-bold text-custom-text">Customer Relationship Management</h2>
+                                <p class="text-gray-600 mt-1">Manage your customer relationships and sales pipeline</p>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors" data-event="click:addCustomer">
+                                Add Customer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CRM Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-5 mb-6">
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <h3 class="text-sm font-medium text-gray-600">Total Leads</h3>
+                            <p class="text-2xl font-bold text-custom-text mt-2" data-mock="true">1,284</p>
+                            <p class="text-success text-sm mt-1">+24 this week</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <h3 class="text-sm font-medium text-gray-600">Qualified Leads</h3>
+                            <p class="text-2xl font-bold text-custom-text mt-2" data-mock="true">847</p>
+                            <p class="text-success text-sm mt-1">+18 this week</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <h3 class="text-sm font-medium text-gray-600">Deals Closed</h3>
+                            <p class="text-2xl font-bold text-custom-text mt-2" data-mock="true">156</p>
+                            <p class="text-success text-sm mt-1">+12 this week</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <h3 class="text-sm font-medium text-gray-600">Win Rate</h3>
+                            <p class="text-2xl font-bold text-custom-text mt-2" data-mock="true">18.4%</p>
+                            <p class="text-success text-sm mt-1">+2.1% this month</p>
+                        </div>
+                    </div>
+
+                    <!-- Customer List -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 glassmorphism">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-semibold text-custom-text">Customer List</h3>
+                                <div class="flex items-center space-x-3">
+                                    <select class="text-sm border border-gray-300 rounded-lg px-3 py-1 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" data-mock="true">
+                                        <option>All Customers</option>
+                                        <option>Active</option>
+                                        <option>Inactive</option>
+                                    </select>
+                                    <input type="text" placeholder="Search customers..." class="text-sm border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" data-mock="true">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b border-gray-100">
+                                        <th class="text-left py-4 px-6 font-medium text-gray-600">Customer</th>
+                                        <th class="text-left py-4 px-6 font-medium text-gray-600">Company</th>
+                                        <th class="text-left py-4 px-6 font-medium text-gray-600">Status</th>
+                                        <th class="text-left py-4 px-6 font-medium text-gray-600">Value</th>
+                                        <th class="text-left py-4 px-6 font-medium text-gray-600">Last Contact</th>
+                                        <th class="text-left py-4 px-6 font-medium text-gray-600">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-50">
+                                    <!-- @MAP: customers.map(customer => ( -->
+                                    <tr data-mock="true">
+                                        <td class="py-4 px-6">
+                                            <div class="flex items-center space-x-3">
+                                                <!-- Professional business woman headshot -->
+                                                <img src="https://pixabay.com/get/g9a836a34cddc6497cd78933ad6d2dce5c6cc1a439d8518bf52408e228e1cef16ab16c58fa2a0138eb9ddd7a914d1ee804c1f0ffd065476f630b0847f2e8efff1_1280.jpg" alt="Customer" class="w-10 h-10 rounded-full object-cover">
+                                                <div>
+                                                    <p class="font-medium text-custom-text">Emily Rodriguez</p>
+                                                    <p class="text-sm text-gray-500">emily.rodriguez@techcorp.com</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-6 text-custom-text">TechCorp Solutions</td>
+                                        <td class="py-4 px-6">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-success">
+                                                Active
+                                            </span>
+                                        </td>
+                                        <td class="py-4 px-6 font-medium text-custom-text">$45,000</td>
+                                        <td class="py-4 px-6 text-gray-600">2 days ago</td>
+                                        <td class="py-4 px-6">
+                                            <button class="text-primary hover:text-primary/80 text-sm font-medium">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr data-mock="true">
+                                        <td class="py-4 px-6">
+                                            <div class="flex items-center space-x-3">
+                                                <!-- Professional business man headshot -->
+                                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Customer" class="w-10 h-10 rounded-full object-cover">
+                                                <div>
+                                                    <p class="font-medium text-custom-text">Michael Chen</p>
+                                                    <p class="text-sm text-gray-500">m.chen@innovatelab.co</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-6 text-custom-text">InnovateLab</td>
+                                        <td class="py-4 px-6">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                                Pending
+                                            </span>
+                                        </td>
+                                        <td class="py-4 px-6 font-medium text-custom-text">$28,500</td>
+                                        <td class="py-4 px-6 text-gray-600">1 week ago</td>
+                                        <td class="py-4 px-6">
+                                            <button class="text-primary hover:text-primary/80 text-sm font-medium">View</button>
+                                        </td>
+                                    </tr>
+                                    <!-- @END_MAP )) -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Section (Hidden by default) -->
+                <div id="analytics-section" class="dashboard-section hidden">
+                    <!-- Analytics overview with multiple chart types and metrics -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <h3 class="text-lg font-semibold text-custom-text mb-4">User Engagement</h3>
+                            <div class="chart-container">
+                                <canvas id="engagementChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <h3 class="text-lg font-semibold text-custom-text mb-4">Traffic Sources</h3>
+                            <div class="chart-container">
+                                <canvas id="trafficChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Management Section (Hidden by default) -->
+                <div id="content-section" class="dashboard-section hidden">
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism mb-6">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-xl font-bold text-custom-text">Content Management</h2>
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+                                Upload Content
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- File Upload Area -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 glassmorphism mb-6">
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center" data-implementation="Use FileUpload component here">
+                            <svg class="mx-auto w-12 h-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                            </svg>
+                            <h3 class="text-lg font-medium text-custom-text mb-2">Drop files here to upload</h3>
+                            <p class="text-gray-500 mb-4">or click to browse your files</p>
+                            <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors" data-mock="true">
+                                Choose Files
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Files -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 glassmorphism">
+                        <div class="p-6 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-custom-text">Recent Files</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <!-- @MAP: files.map(file => ( -->
+                                <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-mock="true">
+                                    <!-- Document or file preview thumbnail -->
+                                    <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=200" alt="File preview" class="w-full h-32 object-cover rounded-lg mb-3">
+                                    <h4 class="font-medium text-custom-text mb-1">Marketing Presentation</h4>
+                                    <p class="text-sm text-gray-500 mb-2">2.4 MB • PDF</p>
+                                    <p class="text-xs text-gray-400">Uploaded 2 hours ago</p>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Billing Section (Hidden by default) -->
+                <div id="billing-section" class="dashboard-section hidden">
+                    <!-- Billing Overview -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <h3 class="text-sm font-medium text-gray-600">Monthly Revenue</h3>
+                            <p class="text-2xl font-bold text-custom-text mt-2" data-mock="true">$124,750</p>
+                            <p class="text-success text-sm mt-1">+15.2% from last month</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <h3 class="text-sm font-medium text-gray-600">Active Subscriptions</h3>
+                            <p class="text-2xl font-bold text-custom-text mt-2" data-mock="true">1,847</p>
+                            <p class="text-success text-sm mt-1">+38 new this month</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <h3 class="text-sm font-medium text-gray-600">Churn Rate</h3>
+                            <p class="text-2xl font-bold text-custom-text mt-2" data-mock="true">2.4%</p>
+                            <p class="text-red-500 text-sm mt-1">+0.3% from last month</p>
+                        </div>
+                    </div>
+
+                    <!-- Subscription Plans -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 glassmorphism mb-6">
+                        <div class="p-6 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-custom-text">Subscription Plans</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <!-- @MAP: plans.map(plan => ( -->
+                                <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow" data-mock="true">
+                                    <h4 class="text-lg font-semibold text-custom-text mb-2">Starter Plan</h4>
+                                    <div class="mb-4">
+                                        <span class="text-3xl font-bold text-custom-text">$29</span>
+                                        <span class="text-gray-500">/month</span>
+                                    </div>
+                                    <ul class="space-y-2 mb-6">
+                                        <li class="flex items-center text-sm text-gray-600">
+                                            <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                            </svg>
+                                            Up to 1,000 customers
+                                        </li>
+                                        <li class="flex items-center text-sm text-gray-600">
+                                            <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                            </svg>
+                                            Basic analytics
+                                        </li>
+                                        <li class="flex items-center text-sm text-gray-600">
+                                            <svg class="w-4 h-4 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                            </svg>
+                                            Email support
+                                        </li>
+                                    </ul>
+                                    <button class="w-full bg-gray-100 text-custom-text py-2 rounded-lg hover:bg-gray-200 transition-colors">
+                                        Current Plan
+                                    </button>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Data Section (Hidden by default) -->
+                <div id="realtime-section" class="dashboard-section hidden">
+                    <!-- Live metrics with real-time indicators -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-sm font-medium text-gray-600">Active Users</h3>
+                                <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                            </div>
+                            <p class="text-2xl font-bold text-custom-text mt-2" data-mock="true">2,847</p>
+                            <p class="text-success text-sm mt-1">Live data</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-sm font-medium text-gray-600">Server Load</h3>
+                                <div class="w-2 h-2 bg-secondary rounded-full animate-pulse"></div>
+                            </div>
+                            <p class="text-2xl font-bold text-custom-text mt-2" data-mock="true">73%</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                                <div class="bg-secondary h-2 rounded-full" style="width: 73%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-sm font-medium text-gray-600">API Calls</h3>
+                                <div class="w-2 h-2 bg-accent rounded-full animate-pulse"></div>
+                            </div>
+                            <p class="text-2xl font-bold text-custom-text mt-2" data-mock="true">124K</p>
+                            <p class="text-accent text-sm mt-1">Per hour</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 glassmorphism">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-sm font-medium text-gray-600">Response Time</h3>
+                                <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                            </div>
+                            <p class="text-2xl font-bold text-custom-text mt-2" data-mock="true">245ms</p>
+                            <p class="text-success text-sm mt-1">Optimal</p>
+                        </div>
+                    </div>
+
+                    <!-- Real-time Activity Feed -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 glassmorphism">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-semibold text-custom-text">Live Activity Feed</h3>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                                    <span class="text-sm text-success">Live</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 max-h-96 overflow-y-auto">
+                            <div class="space-y-4">
+                                <!-- @MAP: activities.map(activity => ( -->
+                                <div class="flex items-start space-x-3 opacity-100 animate-fade-in" data-mock="true">
+                                    <div class="bg-primary/10 p-2 rounded-full">
+                                        <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-custom-text">New user session started</p>
+                                        <p class="text-xs text-gray-500">User ID: 48372 • Just now</p>
+                                    </div>
+                                    <span class="text-xs text-gray-400">0s</span>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <!-- @END_COMPONENT: DashboardContent -->
+        </div>
+        <!-- @END_COMPONENT: MainContent -->
+    </div>
+    <!-- @END_COMPONENT: MainLayout -->
+
+    <script>
+        (function() {
+            // TODO: Implement business logic, API calls, or state management
+            
+            // Navigation functionality
+            const navLinks = document.querySelectorAll('[data-section]');
+            const sections = document.querySelectorAll('.dashboard-section');
+            const sectionTitle = document.getElementById('section-title');
+            const sectionDescription = document.getElementById('section-description');
+
+            const sectionConfig = {
+                dashboard: {
+                    title: 'Dashboard Overview',
+                    description: 'Monitor your business performance and key metrics'
+                },
+                crm: {
+                    title: 'Customer Relationship Management',
+                    description: 'Manage your customer relationships and sales pipeline'
+                },
+                analytics: {
+                    title: 'User Analytics',
+                    description: 'Track user engagement and behavior patterns'
+                },
+                content: {
+                    title: 'Content Management',
+                    description: 'Upload, organize, and manage your digital content'
+                },
+                billing: {
+                    title: 'Subscription & Billing',
+                    description: 'Manage subscriptions, pricing, and revenue'
+                },
+                realtime: {
+                    title: 'Real-time Data Monitoring',
+                    description: 'Live updates and system performance metrics'
+                }
+            };
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetSection = link.getAttribute('data-section');
+                    
+                    // Update active nav item
+                    navLinks.forEach(nav => {
+                        nav.classList.remove('bg-primary/10', 'text-primary', 'font-medium');
+                        nav.classList.add('text-gray-600', 'hover:text-custom-text');
+                    });
+                    link.classList.add('bg-primary/10', 'text-primary', 'font-medium');
+                    link.classList.remove('text-gray-600', 'hover:text-custom-text');
+
+                    // Hide all sections
+                    sections.forEach(section => {
+                        section.classList.add('hidden');
+                    });
+
+                    // Show target section
+                    const targetElement = document.getElementById(`${targetSection}-section`);
+                    if (targetElement) {
+                        targetElement.classList.remove('hidden');
+                    }
+
+                    // Update header
+                    if (sectionConfig[targetSection]) {
+                        sectionTitle.textContent = sectionConfig[targetSection].title;
+                        sectionDescription.textContent = sectionConfig[targetSection].description;
+                    }
+                });
+            });
+
+            // Initialize Chart.js charts
+            function initializeCharts() {
+                // Revenue Chart
+                const revenueCtx = document.getElementById('revenueChart');
+                if (revenueCtx) {
+                    new Chart(revenueCtx, {
+                        type: 'line',
+                        data: {
+                            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                            datasets: [{
+                                label: 'Revenue',
+                                data: [65000, 78000, 85000, 92000, 88000, 95000],
+                                borderColor: '#4F46E5',
+                                backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                                fill: true,
+                                tension: 0.4
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    display: false
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        callback: function(value) {
+                                            return '$' + value.toLocaleString();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Engagement Chart
+                const engagementCtx = document.getElementById('engagementChart');
+                if (engagementCtx) {
+                    new Chart(engagementCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Active Users', 'Inactive Users', 'New Users'],
+                            datasets: [{
+                                data: [65, 25, 10],
+                                backgroundColor: ['#4F46E5', '#06B6D4', '#8B5CF6']
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false
+                        }
+                    });
+                }
+
+                // Traffic Sources Chart
+                const trafficCtx = document.getElementById('trafficChart');
+                if (trafficCtx) {
+                    new Chart(trafficCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Organic', 'Social', 'Direct', 'Email', 'Paid'],
+                            datasets: [{
+                                data: [45, 25, 15, 10, 5],
+                                backgroundColor: ['#10B981', '#4F46E5', '#06B6D4', '#8B5CF6', '#F59E0B']
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    display: false
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            // Initialize charts when DOM is loaded
+            document.addEventListener('DOMContentLoaded', initializeCharts);
+
+            // Simulate real-time updates for the real-time section
+            function simulateRealTimeUpdates() {
+                const activeUsersElement = document.querySelector('#realtime-section .text-2xl');
+                if (activeUsersElement && !document.getElementById('realtime-section').classList.contains('hidden')) {
+                    const currentValue = parseInt(activeUsersElement.textContent.replace(',', ''));
+                    const newValue = currentValue + Math.floor(Math.random() * 10) - 5;
+                    activeUsersElement.textContent = newValue.toLocaleString();
+                }
+            }
+
+            // Update real-time data every 5 seconds
+            setInterval(simulateRealTimeUpdates, 5000);
+        })();
+    </script>
+</body>
+</html>
